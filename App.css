@@ -1,0 +1,453 @@
+/* --- ROOT VARIABLES & BASE STYLES --- */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg: #f8fafc;
+  --sidebar-bg: #1e293b;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+}
+
+/* --- LAYOUT WRAPPER --- */
+.dashboard-wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #60a5fa;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.menu button:hover {
+  background: #334155;
+  color: white;
+}
+
+.menu button.active {
+  background: #334155;
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.add-item-sidebar-btn {
+  margin-top: 20px;
+  background-color: #334155 !important;
+  color: #60a5fa !important;
+  border: 1px dashed #60a5fa !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  padding: 12px !important;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+  flex-grow: 1;
+  padding: 32px;
+  max-width: calc(100% - 260px);
+  box-sizing: border-box;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.search-bar input {
+  width: 400px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- STATS & GRIDS --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.pro-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.badge {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.badge.green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.price-tag {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.add-to-cart-btn {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resell-btn {
+  margin-top: 15px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.resell-btn:hover {
+  opacity: 0.9;
+}
+
+/* --- MODAL & FORM --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.styled-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.styled-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-sizing: border-box; /* Fixes alignment */
+}
+
+.save-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.cancel-link {
+  background: #f1f5f9;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px;
+  border-radius: 10px;
+  width: fit-content;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+
+.bought-card {
+  border-bottom: 4px solid #22c55e;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: var(--text-main);
+}
+
+/* --- Add/Update these in App.css --- */
+
+.modal-box {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh; /* Prevents overflow on small screens */
+  overflow-y: auto;
+}
+
+.styled-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Slightly tighter gap for more fields */
+  margin-top: 20px;
+}
+
+.styled-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.book-details p {
+  margin: 8px 0;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.book-details strong {
+  color: var(--text-muted);
+  width: 100px;
+  display: inline-block;
+}
+
+/* --- BUTTONS & CATEGORY CARDS --- */
+.resell-btn {
+  background-color: #10b981; /* Green color from your image */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  transition: background 0.2s;
+}
+
+.resell-btn:hover {
+  background-color: #059669;
+}
+
+.bought-card {
+  border-bottom: 4px solid #10b981; /* Matches the green theme */
+}
+
+.badge.green {
+  background: #dcfce7;
+  color: #166534;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+/* --- MARKET CARD ADJUSTMENTS --- */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.price-tag {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.add-to-cart-btn {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* --- PROFILE VIEW STYLES --- */
+.profile-view {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  background: #dbeafe;
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 16px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.summary-box {
+  grid-column: span 2;
+  background: #f8fafc;
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+}
